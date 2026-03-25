@@ -1,0 +1,34 @@
+# ===== VISUAL STUDIO =====
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# ===== BUILD FILES =====
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+bld/
+[Bb]in/
+[Oo]bj/
+
+# ===== NUGET =====
+*.nuget.props
+*.nuget.targets
+packages/
+
+# ===== RESHARPER =====
+*.sln.iml
+_ReSharper*/
+
+# ===== OS FILES =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== LOGS =====
+*.log

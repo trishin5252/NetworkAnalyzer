@@ -1,0 +1,151 @@
+﻿<Window x:Class="NetworkAnalyzer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="🌐 Анализатор сетевых подключений" 
+        Height="700" Width="1000"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===== СЕТЕВЫЕ ИНТЕРФЕЙСЫ ===== -->
+        <GroupBox Grid.Row="0" Header="📡 Сетевые интерфейсы" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <ListBox x:Name="lstInterfaces" Grid.Column="0" Height="150" 
+                         SelectionChanged="lstInterfaces_SelectionChanged">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name}" FontWeight="Bold"/>
+                                <TextBlock Text="{Binding Description}" FontSize="11" Foreground="Gray"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Top">
+                    <Button x:Name="btnRefresh" Content="🔄 Обновить" Width="100" Margin="0,0,0,5"
+                            Click="btnRefresh_Click"/>
+                    <Button x:Name="btnPing" Content="📡 Ping" Width="100" Margin="0,0,0,5"
+                            Click="btnPing_Click"/>
+                    <Button x:Name="btnDNS" Content="🌍 DNS" Width="100"
+                            Click="btnDNS_Click"/>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+
+        <!-- ===== ИНФОРМАЦИЯ ОБ ИНТЕРФЕЙСЕ ===== -->
+        <GroupBox Grid.Row="1" Header="📋 Информация о выбранном интерфейсе" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Название:" FontWeight="Bold" Margin="0,0,0,5"/>
+                <TextBlock Grid.Row="0" Grid.Column="1" x:Name="txtName" Margin="0,0,0,5"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Описание:" FontWeight="Bold" Margin="0,0,0,5"/>
+                <TextBlock Grid.Row="1" Grid.Column="1" x:Name="txtDescription" Margin="0,0,0,5"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="IP-адрес:" FontWeight="Bold" Margin="0,0,0,5"/>
+                <TextBlock Grid.Row="2" Grid.Column="1" x:Name="txtIPAddress" Margin="0,0,0,5"/>
+
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="Маска подсети:" FontWeight="Bold" Margin="0,0,0,5"/>
+                <TextBlock Grid.Row="3" Grid.Column="1" x:Name="txtSubnetMask" Margin="0,0,0,5"/>
+
+                <TextBlock Grid.Row="4" Grid.Column="0" Text="MAC-адрес:" FontWeight="Bold" Margin="0,0,0,5"/>
+                <TextBlock Grid.Row="4" Grid.Column="1" x:Name="txtMACAddress" Margin="0,0,0,5"/>
+
+                <TextBlock Grid.Row="5" Grid.Column="0" Text="Статус:" FontWeight="Bold" Margin="0,0,0,5"/>
+                <TextBlock Grid.Row="5" Grid.Column="1" x:Name="txtStatus" Margin="0,0,0,5"/>
+            </Grid>
+        </GroupBox>
+
+        <!-- ===== АНАЛИЗ URL ===== -->
+        <GroupBox Grid.Row="2" Header="🔗 Анализ URL/URI" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBox Grid.Row="0" Grid.Column="0" x:Name="txtURL" 
+                         Height="30" Margin="0,0,10,0"
+                         Text="https://www.example.com/path/page?id=123#section"/>
+
+                <!-- ДВЕ КНОПКИ В СТРОКУ -->
+                <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal">
+                    <Button Content="🔍 Анализировать" Width="130" Height="30" Margin="0,0,5,0"
+                            Click="btnAnalyzeURL_Click" ToolTip="Разобрать URL на компоненты"/>
+                    <Button Content="🌐 Проверить сайт" Width="130" Height="30"
+                            Click="btnCheckWebsite_Click" ToolTip="Проверить доступность сайта"/>
+                </StackPanel>
+
+                <TextBox Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" 
+                         x:Name="txtURLResults" Height="100" Margin="0,10,0,0"
+                         IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+            </Grid>
+        </GroupBox>
+
+        <!-- ===== РЕЗУЛЬТАТЫ И ИСТОРИЯ ===== -->
+        <GroupBox Grid.Row="3" Header="📊 Результаты">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBox Grid.Column="0" x:Name="txtResults" 
+                         IsReadOnly="True" TextWrapping="Wrap" 
+                         VerticalScrollBarVisibility="Auto" Margin="0,0,5,0"/>
+
+                <!-- ИНТЕРАКТИВНАЯ ИСТОРИЯ -->
+                <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                    <TextBlock Text="📜 История проверок (кликните для повтора)" FontWeight="Bold" Margin="0,0,0,5"/>
+                    <ListBox x:Name="lstHistory" Height="200" SelectionChanged="lstHistory_SelectionChanged">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding DisplayText}" FontWeight="Bold" Foreground="#2c3e50">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Cursor" Value="Hand"/>
+                                            <Style.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter Property="Foreground" Value="#3498db"/>
+                                                </Trigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</Window>
